@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { useApp } from '../context/AppContext';
-import { fmtRp, fmtDate } from '../utils';
+import { fmtRp, fmtDate, scopeChipLabel } from '../utils';
 import type { Equipment, Scope } from '../types';
 import { Plus, Check, X, ShieldCheck, Pencil, Trash2, Upload } from 'lucide-react';
 
@@ -91,7 +91,7 @@ export function BarangSayaView() {
         <img className="eq-img" src={e.img} alt={e.name} />
         <div className="eq-body">
           <div className="eq-title">{e.name}</div>
-          <div className="row wrap" style={{ gap: 4 }}><span className="chip-light">{e.category}</span><span className="chip-light">Kondisi {e.condition}%</span></div>
+          <div className="row wrap" style={{ gap: 4 }}><span className="chip-light">{e.category}</span><span className="chip-light">{scopeChipLabel(e.scope)}</span><span className="chip-light">Kondisi {e.condition}%</span></div>
           <div className="between">
             <div><span className="price" style={{ fontSize: 15 }}>{e.dailyRate === 0 ? 'Gratis' : fmtRp(e.dailyRate)}</span> <span className="price-muted">/hari</span></div>
             <div className="row" style={{ gap: 4 }}>

@@ -34,7 +34,7 @@ jobs:
         run: npx tsc -b
 
       - name: Build
-        run: npx vite build --base=/ruangkala/
+        run: npx vite build --base=/ruang-kala/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
