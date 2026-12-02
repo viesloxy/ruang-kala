@@ -211,3 +211,36 @@ img { display: block; max-width: 100%; }
   .land-hero h1 { font-size: 30px; }
   .land-section { padding: 36px 16px; }
 }
+
+/* ===== MOBILE RESPONSIVENESS LAYER ===== */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table { min-width: 640px; }
+.mobile-nav { display: none; }
+
+@media (max-width: 1100px) {
+  .mobile-nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--border); }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-nav .pill { flex: 0 0 auto; }
+}
+@media (max-width: 900px) {
+  .login-split { grid-template-columns: 1fr !important; }
+  .detail-grid { grid-template-columns: 1fr !important; }
+  .main-content { padding: 20px 16px 28px; }
+  .main-topbar { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+  .main-topbar .muted { display: none; }
+  .main-topbar select { max-width: 130px !important; }
+}
+@media (max-width: 640px) {
+  .g4 { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  .card-sm { padding: 14px; }
+  .page-title { font-size: 21px; }
+  .landing-body { margin-left: 8px !important; margin-right: 8px !important; border-radius: 20px !important; }
+  .landing-body section { padding-left: 16px !important; padding-right: 16px !important; }
+  .landing-body section > div { padding-left: 0 !important; padding-right: 0 !important; }
+}
+@media (max-width: 420px) {
+  .main-topbar select { max-width: 96px !important; }
+  .btn { padding: 0 14px; font-size: 13px; }
+  .btn-lg { padding: 0 20px; font-size: 15px; }
+}

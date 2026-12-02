@@ -87,7 +87,7 @@ export function LandingView() {
         </div>}
       </motion.header>
 
-      <div style={{ maxWidth: 1240, margin: '24px auto', borderRadius: 28, overflow: 'hidden', boxShadow: '0 2px 32px rgba(15,23,42,.05)', background: 'var(--bg-page)' }}>
+      <div className="landing-body" style={{ maxWidth: 1240, margin: '24px auto', borderRadius: 28, overflow: 'hidden', boxShadow: '0 2px 32px rgba(15,23,42,.05)', background: 'var(--bg-page)' }}>
 
       {/* ===== HERO ===== */}
       <section style={{ background: 'var(--wash)' }}>
