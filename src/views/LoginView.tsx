@@ -34,7 +34,7 @@ export function LoginView() {
 
   return <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1fr 1fr' }} className="login-split">
     {/* Kiri: brand */}
-    <div style={{ background: 'var(--wash)', padding: 48, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+    <div className="login-brand" style={{ background: 'var(--wash)', padding: 48, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
       <Link to="/" className="brand"><img src="/logo.png" alt="" /> RuangKala</Link>
       <div>
         <h1 style={{ fontSize: 52, fontWeight: 400, letterSpacing: '-.025em', lineHeight: 1.15, margin: '0 0 12px' }}>Perlengkapan acara<br />tanpa panik hari-H.</h1>
@@ -51,6 +51,7 @@ export function LoginView() {
     {/* Kanan: form */}
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32 }}>
       <div style={{ width: '100%', maxWidth: 440 }}>
+        <Link to="/" className="brand login-mobile-brand" style={{ marginBottom: 16 }}><img src="/logo.png" alt="RuangKala" /> RuangKala</Link>
         <div className="row" style={{ background: 'var(--surface-subtle)', borderRadius: 'var(--r-pill)', padding: 4, marginBottom: 20 }}>
           <button className={`pill ${mode === 'masuk' ? 'active' : ''}`} style={{ flex: 1, justifyContent: 'center' }} onClick={() => setMode('masuk')}>Masuk</button>
           <button className={`pill ${mode === 'daftar' ? 'active' : ''}`} style={{ flex: 1, justifyContent: 'center' }} onClick={() => setMode('daftar')}>Daftar Baru</button>
