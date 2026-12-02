@@ -43,6 +43,11 @@ export function DashboardLayout({ nav, children }: { nav: string; children: Reac
       <button className="side-reset" onClick={() => { if (confirm('Reset semua data demo ke kondisi awal?')) resetDemo(); }}>Reset Data Demo</button>
     </aside>
     <div className="main-area">
+      <nav className="mobile-nav">
+        {links.map(l => <button key={l.key} className={`pill ${nav === l.key ? 'active' : ''}`} onClick={() => navigate(l.to)}>{l.label}</button>)}
+        <button className="pill" onClick={() => navigate('/profil')}>Profil</button>
+        <button className="pill" onClick={() => { if (confirm('Reset semua data demo ke kondisi awal?')) resetDemo(); }}>Reset</button>
+      </nav>
       <div className="main-topbar">
         <div className="campus-sw" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
           <MapPin size={14} />
