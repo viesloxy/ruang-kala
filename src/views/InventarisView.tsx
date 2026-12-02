@@ -23,6 +23,7 @@ export function InventarisView() {
     </div>
 
     <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="table-scroll">
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
         <thead><tr style={{ borderBottom: '1px solid var(--divider)' }}>
           {['Aset', 'Pemilik', 'Tarif', 'Lingkup Akses (R-03)', 'Tanggal Terkunci'].map(h => <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: 11, fontWeight: 400, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{h}</th>)}
@@ -42,6 +43,7 @@ export function InventarisView() {
           </tr>)}
         </tbody>
       </table>
+      </div>
     </div>
 
     <div className="card" style={{ marginTop: 16, background: 'var(--surface-tint)', borderColor: 'var(--azure-100)' }}>

@@ -51,6 +51,7 @@ export function SpsView() {
     </div>}
 
     <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="table-scroll">
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
         <thead><tr style={{ borderBottom: '1px solid var(--divider)' }}>
           {['Divisi', 'Barang', 'Qty', 'Sumber', 'Estimasi', 'Status'].map(h => <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: 11, fontWeight: 400, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{h}</th>)}
@@ -71,6 +72,7 @@ export function SpsView() {
           {!termItems.length && <tr><td colSpan={6} style={{ padding: 32, textAlign: 'center' }} className="muted">Belum ada item untuk termin ini.</td></tr>}
         </tbody>
       </table>
+      </div>
     </div>
 
     {/* Kalkulator Sewa vs Beli */}

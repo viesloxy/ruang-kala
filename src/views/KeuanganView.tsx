@@ -136,6 +136,7 @@ export function KeuanganView() {
     {/* Tabel ledger */}
     <div className="h4" style={{ marginBottom: 10 }}>Ledger Pemasukan ({ledger.length})</div>
     <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="table-scroll">
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
         <thead>
           <tr style={{ textAlign: 'left', background: 'var(--surface-subtle)' }}>
@@ -158,6 +159,7 @@ export function KeuanganView() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   </DashboardLayout>;
 }
