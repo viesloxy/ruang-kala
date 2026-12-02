@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { useApp } from '../context/AppContext';
 import { fmtRp, fmtDate, scopeChipLabel } from '../utils';
 import type { Equipment, Scope } from '../types';
-import { Plus, Check, X, ShieldCheck, Pencil, Trash2, Upload } from 'lucide-react';
+import { Plus, Check, X, ShieldCheck, Pencil, Trash2, Upload, Camera } from 'lucide-react';
 
 const emptyForm = { name: '', category: 'Dekorasi & Pompa', dailyRate: '', replacementValue: '', condition: '95', location: '', scope: 'SCOPE_CLUSTER' as Scope, completeness: '' };
 
@@ -14,11 +14,34 @@ export function BarangSayaView() {
   const [form, setForm] = useState(emptyForm);
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
+  const [imgData, setImgData] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
+  const pickImage = (file?: File | null) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { notify('Pilih file gambar.'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const src = String(reader.result);
+      const im = new Image();
+      im.onload = () => {
+        const max = 900;
+        const scale = Math.min(1, max / Math.max(im.width, im.height));
+        const w = Math.round(im.width * scale), h = Math.round(im.height * scale);
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        if (!ctx) { setImgData(src); return; }
+        ctx.drawImage(im, 0, 0, w, h);
+        setImgData(cv.toDataURL('image/jpeg', 0.82));
+      };
+      im.src = src;
+    };
+    reader.readAsDataURL(file);
+  };
 
-  const openAdd = () => { setForm(emptyForm); setEditId(null); setOpen(true); };
+  const openAdd = () => { setForm(emptyForm); setEditId(null); setImgData(''); setOpen(true); };
   const openEdit = (e: Equipment) => {
     setForm({ name: e.name, category: e.category, dailyRate: String(e.dailyRate), replacementValue: String(e.replacementValue), condition: String(e.condition), location: e.location, scope: e.scope, completeness: e.completeness.join(', ') });
-    setEditId(e.id); setOpen(true);
+    setEditId(e.id); setImgData(e.img); setOpen(true);
   };
   const save = () => {
     if (!form.name.trim()) { notify('Nama barang wajib diisi.'); return; }
@@ -29,7 +52,7 @@ export function BarangSayaView() {
       condition: parseInt(form.condition, 10) || 0,
       location: form.location.trim(), scope: form.scope,
       completeness: form.completeness.split(',').map(s => s.trim()).filter(Boolean),
-      img: editId ? (equipment.find(e => e.id === editId)?.img || '') : `https://picsum.photos/seed/${Date.now()}/600/400`,
+      img: imgData || (editId ? (equipment.find(e => e.id === editId)?.img || '') : `https://picsum.photos/seed/${Date.now()}/600/400`),
     };
     if (editId) updateEquipment(editId, payload); else addEquipment(payload);
     setOpen(false);
@@ -55,6 +78,18 @@ export function BarangSayaView() {
         <div className="field"><label>Lokasi Ambil</label><input className="input" placeholder="Gedung A Vokasi UNAIR" value={form.location} onChange={e => setForm(f => ({ ...f, location: e.target.value }))} /></div>
         <div className="field"><label>Lingkup Akses (R-03)</label><select className="select" value={form.scope} onChange={e => setForm(f => ({ ...f, scope: e.target.value as Scope }))}><option value="SCOPE_CLUSTER">Klaster Terdekat</option><option value="SCOPE_CAMPUS">1 Kampus</option><option value="SCOPE_INTERNAL">Khusus Internal</option></select></div>
         <div className="field"><label>Lampiran (pisahkan koma)</label><input className="input" placeholder="Dual Nozzle, Kabel 1.5m" value={form.completeness} onChange={e => setForm(f => ({ ...f, completeness: e.target.value }))} /></div>
+        <div className="field" style={{ gridColumn: '1 / -1' }}>
+          <label>Foto Barang</label>
+          <div className="img-upload">
+            {imgData ? <img className="img-upload-preview" src={imgData} alt="Pratinjau barang" /> : <div className="img-upload-empty"><Camera size={22} color="var(--brand)" /><span>Belum ada foto</span></div>}
+            <div className="row wrap" style={{ gap: 8 }}>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => fileRef.current?.click()}><Upload size={12} /> {imgData ? 'Ganti Foto' : 'Pilih Foto'}</button>
+              {imgData && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setImgData('')}>Hapus Foto</button>}
+            </div>
+            <input ref={fileRef} type="file" accept="image/*" hidden onChange={e => pickImage(e.target.files?.[0])} />
+            <div className="caption">Foto otomatis dikompres agar hemat penyimpanan. Tanpa foto, sistem memakai gambar contoh.</div>
+          </div>
+        </div>
       </div>
       <div className="row" style={{ gap: 8, marginTop: 4 }}>
         <button className="btn btn-primary btn-sm" onClick={save}><Upload size={12} /> {editId ? 'Simpan Perubahan' : 'Upload Barang'}</button>

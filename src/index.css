@@ -181,6 +181,9 @@ img { display: block; max-width: 100%; }
 .input, .select, textarea.input { border: 1px solid var(--border); border-radius: var(--r-input); padding: 11px 14px; background: #fff; font-size: 14px; color: var(--ink); outline: none; width: 100%; transition: border .15s; }
 .input:focus, .select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(22, 126, 251, .08); }
 .input::placeholder { color: var(--placeholder); }
+.img-upload { display: flex; flex-direction: column; gap: 10px; }
+.img-upload-preview { width: 100%; max-width: 320px; height: 160px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.img-upload-empty { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 320px; height: 120px; border-radius: 12px; border: 1px dashed var(--azure-200); background: var(--surface-tint); color: var(--muted); font-size: 13px; }
 
 /* ===== EQUIPMENT CARD ===== */
 .eq-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; }
