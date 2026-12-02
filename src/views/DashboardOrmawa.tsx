@@ -37,7 +37,7 @@ export function DashboardOrmawa() {
     <div className="featured-card" style={{ marginBottom: 20 }}>
       <div style={{ position: 'relative', zIndex: 1 }}>
         <div className="between" style={{ marginBottom: 8 }}>
-          <div><div style={{ fontSize: 12, fontWeight: 400, opacity: .85 }}>SERAPAN PLAFON SEWA</div>
+          <div><div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 400, opacity: .9 }}><span style={{ width: 3, height: 12, borderRadius: 2, background: 'rgba(255,255,255,.65)' }} />Serapan plafon sewa</div>
             <div style={{ fontSize: 20, fontWeight: 400 }}>{fmtRp(catalogSpend)} <span style={{ opacity: .8, fontSize: 14 }}>dari {fmtRp(plafon)}</span></div></div>
           <span style={{ background: 'rgba(255,255,255,.2)', padding: '4px 12px', borderRadius: 99, fontSize: 12, fontWeight: 400, display: 'inline-flex', alignItems: 'center', gap: 4 }}><TrendingUp size={12} /> {Math.round(catalogSpend / plafon * 100)}%</span>
         </div>

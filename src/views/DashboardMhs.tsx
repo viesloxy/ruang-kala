@@ -35,7 +35,10 @@ export function DashboardMhs() {
     {featured && eq && <div className="featured-card" style={{ marginBottom: 20 }}>
       <div className="between wrap" style={{ position: 'relative', zIndex: 1 }}>
         <div>
-          <div style={{ fontSize: 12, fontWeight: 400, opacity: .85, marginBottom: 4 }}>PINJAMAN AKTIF TERDEKAT</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <span style={{ width: 3, height: 12, borderRadius: 2, background: 'rgba(255,255,255,.65)' }} />
+            <span style={{ fontSize: 12, fontWeight: 400, opacity: .9 }}>Pinjaman aktif terdekat</span>
+          </div>
           <div style={{ fontSize: 20, fontWeight: 400, letterSpacing: '-.02em' }}>{eq.name}</div>
           <div style={{ fontSize: 13, opacity: .9, marginTop: 4 }}>{fmtDate(featured.startDate)} s/d {fmtDate(featured.endDate)} · {featured.days} hari · {fmtRp(featured.total)}</div>
         </div>
