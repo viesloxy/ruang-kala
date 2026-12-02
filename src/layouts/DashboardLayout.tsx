@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Search, CalendarClock, Package, BadgeCheck, Boxes, ShieldCheck, LogOut, Bell, MapPin, Plus, Wallet, CreditCard } from 'lucide-react';
+import { LayoutDashboard, Search, CalendarClock, Package, BadgeCheck, Boxes, ShieldCheck, LogOut, Bell, MapPin, Plus, Wallet, CreditCard, Menu, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CLUSTERS } from '../data/universities';
 
 export function DashboardLayout({ nav, children }: { nav: string; children: React.ReactNode }) {
   const { user, role, logout, kampus, setKampus, campuses, toast, notify, resetDemo } = useApp();
   const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const go = (to: string) => { setSidebarOpen(false); navigate(to); };
 
   const links = role === 'ORMAWA' ? [
     { to: '/ormawa', label: 'Dashboard', icon: LayoutDashboard, key: 'dash' },
@@ -26,24 +29,27 @@ export function DashboardLayout({ nav, children }: { nav: string; children: Reac
   ];
 
   return <div className="shell">
-    <aside className="sidebar">
+    {sidebarOpen && <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />}
+    <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+      <button className="side-close" onClick={() => setSidebarOpen(false)} aria-label="Tutup menu"><X size={18} /></button>
       <Link to="/" className="brand"><img src="/logo.png" alt="" /> RuangKala</Link>
       <nav className="side-nav">
-        {links.map(l => <button key={l.key} className={`side-link ${nav === l.key ? 'active' : ''}`} title={l.label} onClick={() => navigate(l.to)}><l.icon /> {l.label}</button>)}
+        {links.map(l => <button key={l.key} className={`side-link ${nav === l.key ? 'active' : ''}`} title={l.label} onClick={() => go(l.to)}><l.icon /> {l.label}</button>)}
       </nav>
-      <div className="side-user" onClick={() => navigate('/profil')} style={{ cursor: 'pointer' }} title="Buka Profil & Verifikasi">
+      <div className="side-user" onClick={() => go('/profil')} style={{ cursor: 'pointer' }} title="Buka Profil & Verifikasi">
         <img className="avatar" src={user.avatar} alt="" />
         <div className="side-user-info">
           <div className="side-user-name">{user.name}</div>
           <div className="side-user-nim">{user.nim}</div>
           <div className="side-user-role">{user.roleLabel}</div>
         </div>
-        <button className="logout-btn" onClick={e => { e.stopPropagation(); logout(); navigate('/'); }} title="Keluar"><LogOut size={14} /></button>
+        <button className="logout-btn" onClick={e => { e.stopPropagation(); setSidebarOpen(false); logout(); navigate('/'); }} title="Keluar"><LogOut size={14} /></button>
       </div>
       <button className="side-reset" onClick={() => { if (confirm('Reset semua data demo ke kondisi awal?')) resetDemo(); }}>Reset Data Demo</button>
     </aside>
     <div className="main-area">
       <div className="main-topbar">
+        <button className="btn btn-ghost btn-sm menu-btn" onClick={() => setSidebarOpen(true)} aria-label="Buka menu"><Menu size={18} /></button>
         <div className="campus-sw" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
           <MapPin size={14} />
           <select value={kampus} onChange={e => setKampus(e.target.value)} style={{ border: 'none', background: 'none', fontSize: 13, color: 'var(--ink)', cursor: 'pointer', outline: 'none', maxWidth: 200 }}

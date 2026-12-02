@@ -111,10 +111,17 @@ export function LoginView() {
           </>}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 12 }}>
-          <button className="caption" style={{ color: 'var(--muted)', marginRight: 12 }} onClick={() => nav('/paket')}>Lihat Harga</button>
-          <button className="caption" style={{ color: 'var(--muted)', marginRight: 12 }} onClick={() => nav('/panduan')}>Panduan Demo</button>
-          <button className="caption" style={{ color: 'var(--muted)' }} onClick={() => go('ADMIN')}>Login Admin</button>
+        <div style={{ marginTop: 14 }}>
+          <div className="row wrap" style={{ gap: 8, justifyContent: 'center' }}>
+            <button className="btn btn-ghost btn-sm" onClick={() => go('MAHASISWA')}>Login Mahasiswa</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => go('ORMAWA')}>Login Ormawa</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => go('ADMIN')}>Login Admin</button>
+          </div>
+          <div className="row wrap" style={{ gap: 8, justifyContent: 'center', marginTop: 10 }}>
+            <button className="caption" style={{ color: 'var(--muted)' }} onClick={() => nav('/panduan')}>Panduan Demo</button>
+            <span className="caption" style={{ color: 'var(--border)' }}>·</span>
+            <button className="caption" style={{ color: 'var(--muted)' }} onClick={() => nav('/paket')}>Lihat Harga</button>
+          </div>
         </div>
       </div>
     </div>
