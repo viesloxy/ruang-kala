@@ -28,7 +28,7 @@ export function PricingView() {
     </section>
 
     <section style={{ maxWidth: 1100, margin: '0 auto', padding: '0 40px 80px' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+      <div className="grid g3" style={{ gap: 20 }}>
         {plans.map(p => <motion.div key={p.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ width: 46, height: 46, borderRadius: '50%', background: 'var(--surface-tint)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}><p.icon size={22} color="var(--brand)" /></div>
           <div className="h4" style={{ marginBottom: 4 }}>{p.name}</div>

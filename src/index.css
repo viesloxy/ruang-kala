@@ -229,6 +229,8 @@ img { display: block; max-width: 100%; }
   .main-topbar { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
   .main-topbar .muted { display: none; }
   .main-topbar select { max-width: 130px !important; }
+  .login-split > div:first-child { padding: 28px !important; }
+  .login-split > div:last-child { padding: 20px !important; }
 }
 @media (max-width: 640px) {
   .g4 { grid-template-columns: 1fr; }
@@ -238,6 +240,8 @@ img { display: block; max-width: 100%; }
   .landing-body { margin-left: 8px !important; margin-right: 8px !important; border-radius: 20px !important; }
   .landing-body section { padding-left: 16px !important; padding-right: 16px !important; }
   .landing-body section > div { padding-left: 0 !important; padding-right: 0 !important; }
+  section { padding-left: 16px !important; padding-right: 16px !important; }
+  header > div { padding-left: 16px !important; padding-right: 16px !important; }
 }
 @media (max-width: 420px) {
   .main-topbar select { max-width: 96px !important; }

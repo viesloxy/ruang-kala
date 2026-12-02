@@ -61,7 +61,7 @@ export function PanduanView() {
 
     {/* Quick login */}
     <section style={{ maxWidth: 1100, margin: '0 auto', padding: '0 40px 24px' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+      <div className="grid g3" style={{ gap: 16 }}>
         {roles.map(r => <div key={r.k} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--surface-tint)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}><r.icon size={20} color="var(--brand)" /></div>
           <div className="h4" style={{ marginBottom: 4 }}>Masuk sebagai {r.t}</div>
@@ -113,7 +113,7 @@ export function PanduanView() {
       <div className="card">
         <div className="h4" style={{ marginBottom: 4 }}>Model Biaya (sesuai dokumen keuangan)</div>
         <div className="caption" style={{ marginBottom: 14 }}>Yang tampil di halaman Checkout menyesuaikan role & status kuota.</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
+        <div className="grid g3" style={{ gap: 14 }}>
           {[
             { icon: QrCode, t: 'Mahasiswa', v: 'Rp1.000 / trx', d: '3 transaksi pertama gratis, lalu Rp1.000 via QRIS. Sewa dibayar COD ke pemilik.' },
             { icon: Wallet, t: 'Ormawa', v: 'Rp99.000 / sem', d: '1 acara trial gratis, lalu Rp25.000/proker atau Rp99.000/semester.' },
