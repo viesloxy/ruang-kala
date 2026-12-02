@@ -29,7 +29,7 @@ export function SpsView() {
       <button className="btn btn-primary" onClick={() => setShowAdd(s => !s)}><Plus size={14} /> Tambah Item</button>
     </div>
 
-    <div className="row" style={{ gap: 8, marginBottom: 16 }}>
+    <div className="row wrap" style={{ gap: 8, marginBottom: 16 }}>
       <button className={`pill ${term === 1 ? 'active' : ''}`} onClick={() => setTerm(1)}>Termin 1 · Selesai</button>
       <button className={`pill ${term === 2 ? 'active' : ''}`} onClick={() => setTerm(2)}>Termin 2 · Aktif</button>
       <span style={{ flex: 1 }} />

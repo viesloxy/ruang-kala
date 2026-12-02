@@ -63,7 +63,7 @@ export function KeuanganView() {
   return <DashboardLayout nav="keuangan">
     <div className="between wrap" style={{ marginBottom: 20 }}>
       <div><div className="page-title">Keuangan Platform</div><div className="page-sub">Pendapatan, biaya operasional, dan laba bersih RuangKala.</div></div>
-      <div className="row" style={{ gap: 8 }}>
+      <div className="row wrap" style={{ gap: 8 }}>
         <button className="btn btn-ghost" onClick={downloadReport}><Download size={14} /> Unduh Laporan</button>
         <button className="btn btn-primary" onClick={() => setShowExpense(s => !s)}><Plus size={14} /> Catat Biaya</button>
       </div>

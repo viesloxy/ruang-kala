@@ -37,13 +37,13 @@ export function AdminView() {
     </div>
     {tab === 'Verifikasi Akun' && <div className="stack">
       {verifyQueue.map(q => <div key={q.nim} className="card">
-        <div className="row" style={{ gap: 14 }}>
+        <div className="row wrap" style={{ gap: 14 }}>
           <img src={q.img} alt="" style={{ width: 64, height: 48, borderRadius: 10, objectFit: 'cover' }} />
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 400, fontSize: 14 }}>{q.name}</div>
             <div className="caption mono">{q.nim} · {q.type}</div>
           </div>
-          <div className="row" style={{ gap: 6 }}>
+          <div className="row wrap" style={{ gap: 6 }}>
             <button className="btn btn-primary btn-sm" onClick={() => verifyAccount(q.nim, true)}><Check size={12} /> Setujui</button>
             <button className="btn btn-danger btn-sm" onClick={() => verifyAccount(q.nim, false)}><X size={12} /> Tolak</button>
           </div>
