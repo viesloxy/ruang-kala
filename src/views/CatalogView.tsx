@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { useApp } from '../context/AppContext';
 import { fmtRp, scopeChipLabel, fmtDate } from '../utils';
-import { Search, SlidersHorizontal, Lock, MapPin, ShieldCheck } from 'lucide-react';
+import { Search, SlidersHorizontal, Lock, MapPin, ShieldCheck, CalendarDays } from 'lucide-react';
 
 export function CatalogView() {
   const { equipment, clusterOn, toggleCluster, kampus, cluster, role } = useApp();
@@ -14,6 +14,7 @@ export function CatalogView() {
   const [start, setStart] = useState('2026-11-14');
   const [end, setEnd] = useState('2026-11-16');
   const [showFilters, setShowFilters] = useState(false);
+  const fmtLong = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
   const cats = useMemo(() => ['Semua', ...new Set(equipment.map(e => e.category))], [equipment]);
   const filtered = equipment.filter(e => {
     const okQ = (e.name + e.category + e.ownerName).toLowerCase().includes(q.toLowerCase());
@@ -31,8 +32,12 @@ export function CatalogView() {
       <div className="filter-grid">
         <div className="search-pill"><Search size={16} color="#6B7485" /><input placeholder="Cari pompa balon, HT, proyektor..." value={q} onChange={e => setQ(e.target.value)} /><button className="filter-btn" onClick={() => setShowFilters(v => !v)} aria-label="Buka filter"><SlidersHorizontal size={15} /></button></div>
         {!isAdmin && <div className="date-range">
-          <label className="date-field"><span>Mulai</span><input className="input" type="date" value={start} onChange={e => setStart(e.target.value)} /></label>
-          <label className="date-field"><span>Selesai</span><input className="input" type="date" value={end} onChange={e => setEnd(e.target.value)} /></label>
+          <label className="date-field"><span>Mulai</span>
+            <div className="date-control"><CalendarDays size={15} color="var(--muted)" /><span className="date-text">{fmtLong(start)}</span><input className="date-native" type="date" value={start} onChange={e => setStart(e.target.value)} aria-label="Tanggal mulai" /></div>
+          </label>
+          <label className="date-field"><span>Selesai</span>
+            <div className="date-control"><CalendarDays size={15} color="var(--muted)" /><span className="date-text">{fmtLong(end)}</span><input className="date-native" type="date" value={end} onChange={e => setEnd(e.target.value)} aria-label="Tanggal selesai" /></div>
+          </label>
         </div>}
         {!isAdmin && <button className={`btn ${clusterOn ? 'btn-primary' : 'btn-ghost'} btn-sm cluster-btn`} onClick={toggleCluster}>{clusterOn ? 'Klaster Aktif' : 'Hanya Kampus Saya'}</button>}
       </div>
