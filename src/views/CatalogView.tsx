@@ -13,6 +13,7 @@ export function CatalogView() {
   const [cat, setCat] = useState('Semua');
   const [start, setStart] = useState('2026-11-14');
   const [end, setEnd] = useState('2026-11-16');
+  const [showFilters, setShowFilters] = useState(false);
   const cats = useMemo(() => ['Semua', ...new Set(equipment.map(e => e.category))], [equipment]);
   const filtered = equipment.filter(e => {
     const okQ = (e.name + e.category + e.ownerName).toLowerCase().includes(q.toLowerCase());
@@ -26,17 +27,24 @@ export function CatalogView() {
       ? 'Moderasi seluruh perlengkapan lintas kampus: pemilik, lingkup akses, tarif, dan status ketersediaan.'
       : `Cari & kunci tanggal barang di ${kampus}${clusterOn ? ` + klaster ${cluster}` : ''} untuk acara 1–3 hari.`}</div>
 
-    <div className="card-sm" style={{ marginBottom: 16 }}>
-      <div className="row wrap" style={{ gap: 10, marginBottom: 12 }}>
-        <div className="search-pill"><Search size={16} color="#6B7485" /><input placeholder="Cari pompa balon, HT, proyektor..." value={q} onChange={e => setQ(e.target.value)} /><button className="filter-btn"><SlidersHorizontal size={15} /></button></div>
-        {!isAdmin && <div className="row" style={{ gap: 6 }}>
-          <input className="input" type="date" value={start} onChange={e => setStart(e.target.value)} style={{ width: 150 }} />
-          <span className="muted"></span>
-          <input className="input" type="date" value={end} onChange={e => setEnd(e.target.value)} style={{ width: 150 }} />
+    <div className="card-sm catalog-filter" style={{ marginBottom: 16 }}>
+      <div className="filter-grid">
+        <div className="search-pill"><Search size={16} color="#6B7485" /><input placeholder="Cari pompa balon, HT, proyektor..." value={q} onChange={e => setQ(e.target.value)} /><button className="filter-btn" onClick={() => setShowFilters(v => !v)} aria-label="Buka filter"><SlidersHorizontal size={15} /></button></div>
+        {!isAdmin && <div className="date-range">
+          <label className="date-field"><span>Mulai</span><input className="input" type="date" value={start} onChange={e => setStart(e.target.value)} /></label>
+          <label className="date-field"><span>Selesai</span><input className="input" type="date" value={end} onChange={e => setEnd(e.target.value)} /></label>
         </div>}
-        <button className={`btn ${clusterOn ? 'btn-primary' : 'btn-ghost'} btn-sm`} onClick={toggleCluster}>{clusterOn ? 'Klaster Aktif' : 'Hanya Kampus Saya'}</button>
+        {!isAdmin && <button className={`btn ${clusterOn ? 'btn-primary' : 'btn-ghost'} btn-sm cluster-btn`} onClick={toggleCluster}>{clusterOn ? 'Klaster Aktif' : 'Hanya Kampus Saya'}</button>}
       </div>
-      <div className="pill-row">{cats.map(c => <button key={c} className={`pill ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>
+      <div className="pill-row" style={{ marginTop: 10 }}>{cats.map(c => <button key={c} className={`pill ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>
+      {showFilters && <div className="filter-panel">
+        <div className="field"><label>Kategori</label><select className="select" value={cat} onChange={e => setCat(e.target.value)}>{cats.map(c => <option key={c} value={c}>{c}</option>)}</select></div>
+        {!isAdmin && <div className="field"><label>Lingkup pencarian</label><button className={`btn ${clusterOn ? 'btn-primary' : 'btn-ghost'} btn-sm`} onClick={toggleCluster}>{clusterOn ? 'Klaster kampus terdekat' : 'Hanya kampus saya'}</button></div>}
+        <div className="row" style={{ gap: 8 }}>
+          <button className="btn btn-primary btn-sm" onClick={() => setShowFilters(false)}>Terapkan</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => { setQ(''); setCat('Semua'); setStart('2026-11-14'); setEnd('2026-11-16'); setShowFilters(false); }}>Reset</button>
+        </div>
+      </div>}
     </div>
 
     {isAdmin && <div className="card" style={{ padding: 0, overflow: 'hidden' }}>

@@ -149,6 +149,24 @@ img { display: block; max-width: 100%; }
 .pill:hover { color: var(--ink); }
 .pill.active { background: var(--cta); color: #fff; border-color: transparent; }
 
+/* ===== CATALOG FILTER ===== */
+.catalog-filter .filter-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.catalog-filter .search-pill { flex: 1 1 300px; max-width: 520px; }
+.catalog-filter .date-range { display: flex; gap: 8px; }
+.catalog-filter .date-field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+.catalog-filter .date-field .input { width: 150px; }
+.catalog-filter .cluster-btn { flex: 0 0 auto; }
+.catalog-filter .filter-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--divider); display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.catalog-filter .filter-panel .field { flex: 1 1 180px; }
+@media (max-width: 640px) {
+  .catalog-filter .search-pill { flex: 1 1 100%; max-width: none; }
+  .catalog-filter .date-range { flex: 1 1 100%; }
+  .catalog-filter .date-field { flex: 1; }
+  .catalog-filter .date-field .input { width: 100%; }
+  .catalog-filter .cluster-btn { flex: 1 1 100%; }
+  .catalog-filter .filter-panel .field { flex: 1 1 100%; }
+}
+
 /* ===== FORMS ===== */
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 12.5px; color: var(--ink-2); font-weight: 400; }
@@ -257,7 +275,6 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 420px) {
   .main-topbar select { max-width: 96px !important; }
-  .main-content .input[type="date"] { width: 128px !important; }
   .btn { padding: 0 14px; font-size: 13px; }
   .btn-lg { padding: 0 20px; font-size: 15px; }
 }
