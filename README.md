@@ -44,6 +44,10 @@ Course: Entrepreneurship in IT (FVK25612002). Lecturer: Nambi Sembilu, S.Kom., M
 - **Three revenue streams:** Rp1,000 per transaction, Rp25,000 per project, Rp99,000 per semester.
 - **Admin moderation:** account verification, campus and cluster management, disputes, and finance.
 - **Owner mode:** upload personal gear for free, set rates and access scope, manage incoming requests.
+- **Responsive UI:** collapsible sidebar drawer, form first mobile login, and scrollable tables.
+- **Catalog filters:** search with category and cluster filters inside a compact panel.
+- **Item photos:** upload and preview images, compressed on the client before saving.
+- **Admin catalog:** management table with owner, scope, rate, condition, location, and status.
 
 ## Screenshots
 
@@ -96,6 +100,26 @@ Captured from the live site at 1440x900.
 | Admin Dashboard | Platform Finance |
 |:--:|:--:|
 | ![](docs/screenshots/18-admin.png) | ![](docs/screenshots/19-keuangan.png) |
+
+## Mobile Experience
+
+Layout at 390px. The sidebar becomes a collapsible drawer, login opens directly on the form, and catalog filters collapse into a panel.
+
+| Login | Dashboard |
+|:--:|:--:|
+| ![](docs/screenshots/mobile-01-login.png) | ![](docs/screenshots/mobile-02-dashboard.png) |
+
+| Sidebar drawer | Catalog |
+|:--:|:--:|
+| ![](docs/screenshots/mobile-03-sidebar-drawer.png) | ![](docs/screenshots/mobile-04-catalog.png) |
+
+| Filter panel | Item image upload |
+|:--:|:--:|
+| ![](docs/screenshots/mobile-05-catalog-filter.png) | ![](docs/screenshots/mobile-06-item-image-upload.png) |
+
+| Admin catalog | |
+|:--:|:--:|
+| ![](docs/screenshots/mobile-07-admin-catalog.png) | |
 
 ## System Architecture
 
@@ -404,6 +428,10 @@ Build with `npm run build` and publish `dist`.
 - No backend. All data lives in `localStorage`, and the demo reset button restores the initial data.
 - The Admin catalog uses a management table, while the Student and Ormawa catalog uses booking cards.
 - Upload form fields map one to one with the Equipment model that the catalog renders.
+- Mobile sidebar is a drawer opened from the top bar and closes on navigation.
+- Catalog date fields use a styled overlay above the native picker to avoid iOS overflow.
+- Uploaded photos are resized to max 900px JPEG and stored as data URLs.
+- Catalog filters open from the blue filter icon and include category and cluster controls.
 - The bundle size warning from Vite is expected for a prototype and can be reduced with lazy routes.
 
 ## License
